@@ -1,0 +1,103 @@
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+.main {
+  flex: 1;
+  margin-left: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  position: relative;
+}
+
+.main::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(99, 102, 241, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201, 168, 76, 0.025) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  padding: 2rem 2.5rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-gold);
+  border-left: 4px solid var(--gold);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  z-index: 10000;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(201,168,76,0.1);
+  animation: slide-in-right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  min-width: 280px;
+  max-width: 360px;
+}
+
+.toastIcon {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.toast strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.toast p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.loadingState {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-default);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: rotate-slow 0.8s linear infinite;
+}
+
+.loadingText {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+

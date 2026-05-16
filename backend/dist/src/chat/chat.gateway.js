@@ -1,0 +1,112 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ChatGateway = void 0;
+const websockets_1 = require("@nestjs/websockets");
+const socket_io_1 = require("socket.io");
+const prisma_service_1 = require("../prisma.service");
+const notification_service_1 = require("../notification/notification.service");
+let ChatGateway = class ChatGateway {
+    prisma;
+    notificationService;
+    server;
+    constructor(prisma, notificationService) {
+        this.prisma = prisma;
+        this.notificationService = notificationService;
+    }
+    async handleConnection(client) {
+        const userId = client.handshake.query.userId;
+        if (userId) {
+            await client.join(userId);
+            console.log(`User ${userId} joined room ${userId}`);
+        }
+    }
+    handleDisconnect(client) {
+        console.log(`Client disconnected: ${client.id}`);
+    }
+    async handlePrivateMessage(data, client) {
+        const message = await this.prisma.message.create({
+            data: {
+                content: data.content,
+                senderId: data.senderId,
+                receiverId: data.receiverId,
+                type: 'PRIVATE',
+            },
+            include: { sender: true },
+        });
+        console.log(`Emitting message to room ${data.receiverId} and ${data.senderId}`);
+        this.server.to(data.receiverId).emit('newPrivateMessage', message);
+        this.server.to(data.senderId).emit('newPrivateMessage', message);
+        await this.notificationService.createNotification(data.receiverId, `Nouveau message de ${message.sender.firstName}`, 'MESSAGE');
+        return message;
+    }
+    async handleGroupMessage(data, client) {
+        const message = await this.prisma.message.create({
+            data: {
+                content: data.content,
+                senderId: data.senderId,
+                type: 'GROUP',
+            },
+            include: { sender: true },
+        });
+        this.server.emit('newGroupMessage', message);
+        return message;
+    }
+    handleTyping(data) {
+        if (data.type === 'PRIVATE' && data.receiverId) {
+            this.server.to(data.receiverId).emit('userTyping', data);
+        }
+        else {
+            this.server.emit('userTyping', data);
+        }
+    }
+};
+exports.ChatGateway = ChatGateway;
+__decorate([
+    (0, websockets_1.WebSocketServer)(),
+    __metadata("design:type", socket_io_1.Server)
+], ChatGateway.prototype, "server", void 0);
+__decorate([
+    (0, websockets_1.SubscribeMessage)('sendPrivateMessage'),
+    __param(0, (0, websockets_1.MessageBody)()),
+    __param(1, (0, websockets_1.ConnectedSocket)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, socket_io_1.Socket]),
+    __metadata("design:returntype", Promise)
+], ChatGateway.prototype, "handlePrivateMessage", null);
+__decorate([
+    (0, websockets_1.SubscribeMessage)('sendGroupMessage'),
+    __param(0, (0, websockets_1.MessageBody)()),
+    __param(1, (0, websockets_1.ConnectedSocket)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, socket_io_1.Socket]),
+    __metadata("design:returntype", Promise)
+], ChatGateway.prototype, "handleGroupMessage", null);
+__decorate([
+    (0, websockets_1.SubscribeMessage)('typing'),
+    __param(0, (0, websockets_1.MessageBody)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ChatGateway.prototype, "handleTyping", null);
+exports.ChatGateway = ChatGateway = __decorate([
+    (0, websockets_1.WebSocketGateway)({
+        cors: {
+            origin: '*',
+        },
+    }),
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        notification_service_1.NotificationService])
+], ChatGateway);
+//# sourceMappingURL=chat.gateway.js.map

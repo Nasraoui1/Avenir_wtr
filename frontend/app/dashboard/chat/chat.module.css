@@ -1,0 +1,301 @@
+
+.container {
+  display: flex;
+  height: calc(100vh - 5rem);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.sidebar {
+  width: 300px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.sidebarHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sidebarTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sidebarSub {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  margin-top: 0.15rem;
+}
+
+.staffList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.staffItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.staffItem:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.active {
+  background: var(--indigo-subtle) !important;
+  border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--indigo-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: var(--font-display);
+}
+
+.active .avatar {
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-light) 100%);
+  border-color: var(--indigo);
+  color: white;
+}
+
+.staffInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.staffName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staffRole {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.chatArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-surface);
+}
+
+.chatHeader {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+
+.chatHeaderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.chatName {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chatSub {
+  font-size: 0.72rem;
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.onlineDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 6px var(--emerald);
+}
+
+.typingIndicator {
+  font-size: 0.78rem;
+  color: var(--emerald);
+  background: var(--emerald-subtle);
+  border: 1px solid rgba(16,185,129,0.2);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  animation: fade-in-up 0.2s ease;
+}
+
+.messages {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.message {
+  display: flex;
+  justify-content: flex-start;
+  animation: fade-in-up 0.2s ease;
+}
+
+.own {
+  justify-content: flex-end;
+}
+
+.messageBubble {
+  max-width: 65%;
+  display: flex;
+  flex-direction: column;
+}
+
+.messageSender {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+  padding-left: 0.5rem;
+}
+
+.messageContent {
+  padding: 0.75rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+  line-height: 1.5;
+}
+
+.own .messageContent {
+  background: var(--indigo);
+  color: white;
+  border: none;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 20px var(--indigo-glow);
+}
+
+.messageTime {
+  display: block;
+  font-size: 0.68rem;
+  margin-top: 0.4rem;
+  opacity: 0.5;
+  text-align: right;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  opacity: 0.3;
+}
+
+.emptyText {
+  font-size: 0.875rem;
+  text-align: center;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+.inputArea {
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.inputField {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  background: var(--bg-base) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 0.9rem !important;
+  resize: none;
+}
+
+.inputField:focus {
+  border-color: var(--indigo) !important;
+  box-shadow: 0 0 0 3px var(--indigo-subtle) !important;
+}
+
+.sendBtn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-md);
+  background: var(--indigo);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--indigo-glow);
+  transition: var(--transition-spring);
+}
+
+.sendBtn:hover {
+  background: var(--indigo-light);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px var(--indigo-glow);
+}
+
+
